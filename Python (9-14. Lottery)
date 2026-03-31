@@ -1,0 +1,20 @@
+import random
+
+pool = [1,2,3,4,5,6,7,8,9,10,'a','b','c','d','e']
+numbers_part = pool[:10]
+letters_part= pool[10:]
+
+winning_numbers = random.sample(numbers_part, 4)
+winning_letters = random.choice(letters_part)
+
+winning_ticket = []
+for item in winning_numbers:
+	winning_ticket.append(str(item))
+winning_ticket.append(winning_letters)
+
+user_input = input("enter 4 numbers and one letter:").split()
+
+if user_input == winning_ticket:
+	print("great job.")
+else:
+	print("you did a bad job at those numbers.")
